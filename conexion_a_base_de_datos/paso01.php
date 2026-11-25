@@ -1,0 +1,69 @@
+<?php
+/*
+PLANTILLA PARA COMPLETAR. No contiene la solución PHP ni SQL.
+Copia a este archivo lo que hayas resuelto en el paso anterior.
+Escribe aquí el procesamiento que deba ocurrir antes de generar HTML:
+conexión, sesión, validación, consultas y redirecciones.
+Los bloques PHP posteriores sirven para insertar resultados en la página.
+*/
+require __DIR__ . '/config.php';
+
+function h($valor){return htmlspecialchars((string)$valor, ENT_QUOTES, 'UTF-8');}
+$datos = ['nombre' => '','email' => '','taller' => '','turno'=>''];
+$talleres = ['Fotografía', 'Robótica', 'Programación'];
+$turnos = ['Mañana', 'Tarde'];
+$errores = [];
+$mensaje = '';
+
+try{
+	$conexion = new PDO(
+	'mysql:host=127.0.0.1;dbname=talleres_db;charset=utf8mb4',
+	DB_USER, DB_PASSWORD,
+	[PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+	PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+	PDO::ATTR_EMULATE_PREPARES => false]	
+	);
+	$mensaje = 'Conexión a la base de datos establecida correctamente.';
+} catch (PDOException $e){
+	error_log($e->getMessage());
+	http_response_code(500);
+	$errores[] = 'No se ha podido acceder a la base de datos.';
+}
+?>
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Paso 1: Conectar con MariaDB</title><link rel="stylesheet" href="style.css"></head><body>
+<header><span>PRÁCTICA · PHP + MARIADB · PASO 01</span><h1>Conectar con MariaDB</h1><p>Establecer la conexión con PDO y comprobarla.</p></header><main>
+<nav aria-label="Pasos"><a href="paso01.php">01</a> · <a href="paso02.php">02</a> · <a href="paso03.php">03</a> · <a href="paso04.php">04</a> · <a href="paso05.php">05</a> · <a href="paso06.php">06</a> · <a href="paso07.php">07</a> · <a href="paso08.php">08</a> · <a href="index.html">Guía de pasos</a></nav>
+<section class="panel" style="margin:20px 0"><h2>Tu trabajo en este paso</h2><ol><li>Completa config.php con los datos de tu instancia.</li><li>En el bloque PHP inicial, crea una conexión PDO con host 127.0.0.1, base talleres_db y charset utf8mb4.</li><li>Activa excepciones y recuperación de filas asociativas.</li><li>Captura PDOException: registra el detalle con error_log y prepara un mensaje genérico para el usuario.</li><li>Muestra el resultado en la zona de mensajes. No muestres contraseñas ni el error técnico.</li></ol><p>Esta página es una plantilla: los botones y las tarjetas solo tendrán funcionalidad cuando escribas el PHP correspondiente.</p></section>
+<aside class="aviso">Práctica pública: utiliza datos ficticios.</aside>
+<section class="stats"><article><strong><!-- TODO: total Fotografía -->—</strong><span>Fotografía</span></article><article><strong><!-- TODO: total Robótica -->—</strong><span>Robótica</span></article><article><strong><!-- TODO: total Programación -->—</strong><span>Programación</span></article></section>
+<div class="layout"><section class="panel"><span class="paso">GUARDAR DATOS</span><h2>Reserva tu plaza</h2>
+<div id="mensajes" aria-live="polite">
+<div id="mensajes" aria-live="polite">
+    <?php if ($mensaje !== ''): ?>
+        <div class="ok" role="status"><?= h($mensaje) ?></div>
+    <?php endif; ?>
+</div>
+<form method="post" action="paso01.php">
+<!-- PASO 8: añade aquí un input hidden con el token CSRF generado por PHP. -->
+<label for="nombre">Nombre y apellidos</label>
+<input id="nombre" name="nombre" maxlength="100" required placeholder="Alex Ejemplo">
+<label for="email">Correo electrónico</label>
+<input id="email" name="email" type="email" maxlength="190" required placeholder="alex@example.com">
+<label for="taller">Taller</label><select id="taller" name="taller" required><option value="">Selecciona un taller</option><option>Fotografía</option><option>Robótica</option><option>Programación</option></select>
+<label for="turno">Turno</label><select id="turno" name="turno" required><option value="">Selecciona un turno</option><option>Mañana</option><option>Tarde</option></select>
+<button type="submit">Guardar inscripción →</button></form></section><section class="panel"><span class="paso">CONSULTAR DATOS</span><h2>Inscripciones</h2>
+<form method="get" action="paso01.php" class="filtros"><div><label for="buscar">Buscar por nombre</label><input id="buscar" name="nombre" placeholder="Nombre del participante"></div>
+<div><label for="f-taller">Taller</label><select id="f-taller" name="taller"><option value="">Todos</option><option>Fotografía</option><option>Robótica</option><option>Programación</option></select></div>
+<div><label for="f-turno">Turno</label><select id="f-turno" name="turno"><option value="">Todos</option><option>Mañana</option><option>Tarde</option></select></div>
+<button type="submit">Filtrar</button><a href="paso01.php">Limpiar filtros</a></form>
+<div class="tabla"><table><thead><tr><th>Participante</th><th>Taller</th><th>Turno</th><th>Fecha</th></tr></thead><tbody>
+<?php 
+
+/* TODO: sustituye la fila de plantilla por el bucle y el mensaje de lista vacía. */ 
+
+
+?>
+<tr><td colspan="4" class="vacio">Zona reservada a los resultados de tu consulta.</td></tr>
+</tbody></table></div></section></div>
+<footer>Formulario → PHP → MariaDB → consulta → HTML</footer></main></body></html>
