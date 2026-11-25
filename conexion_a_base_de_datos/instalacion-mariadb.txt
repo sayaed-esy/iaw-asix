@@ -1,0 +1,54 @@
+Instalación de la base de datos de talleres en XAMPP (Linux)
+
+1. Arrancar XAMPP
+
+   sudo /opt/lampp/lampp start
+
+2. Importar la base de datos
+
+   Abre una terminal en la carpeta que contiene base-datos-talleres.sql
+   y ejecuta este comando.
+
+   /opt/lampp/bin/mysql -u root < base-datos-talleres.sql
+
+   Si root tiene contraseña, usa este comando. El cliente te la pedirá.
+
+   /opt/lampp/bin/mysql -u root -p < base-datos-talleres.sql
+
+   El script crea la base de datos talleres_db y la tabla inscripciones.
+   Si la tabla ya existe, basta con comprobarla en el paso siguiente.
+
+3. Crear el usuario de la aplicación
+
+   Abre la consola de MariaDB. Añade -p si root tiene contraseña.
+
+   /opt/lampp/bin/mysql -u root
+
+   Ejecuta estas instrucciones SQL. Cambia TU_CONTRASEÑA por la contraseña
+   que vas a utilizar para el usuario de la aplicación.
+
+   CREATE USER IF NOT EXISTS 'talleres_app'@'127.0.0.1'
+   IDENTIFIED BY 'TU_CONTRASEÑA';
+
+   GRANT SELECT, INSERT ON talleres_db.*
+   TO 'talleres_app'@'127.0.0.1';
+
+   SHOW TABLES FROM talleres_db;
+   EXIT;
+
+   SHOW TABLES debe mostrar la tabla inscripciones. Si talleres_app ya
+   existe, CREATE USER IF NOT EXISTS conserva su contraseña actual.
+
+4. Comprobar la conexión desde PHP
+
+   En la copia de alumnado/web, comprueba que DB_PASSWORD en config.php
+   coincide con la contraseña de talleres_app. En la copia de GitHub,
+   config.php lee la contraseña de TALLERES_DB_PASSWORD. Configura esa
+   variable en el entorno de PHP con el mismo valor.
+
+   Si la web está en /opt/lampp/htdocs/alumnado/web, abre esta dirección.
+
+   http://localhost/alumnado/web/paso02.php
+
+   Debe aparecer el mensaje «Conexión a la base de datos establecida
+   correctamente».
