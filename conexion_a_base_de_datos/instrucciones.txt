@@ -1,0 +1,28 @@
+Descargar la práctica en XAMPP (Linux)
+
+La carpeta /opt/lampp/htdocs/web ya existe y requiere permisos de
+administrador para escribir en ella. Conviene ejecutar git y gh con
+tu usuario habitual. Por eso, primero se descarga el repositorio en
+una carpeta temporal y después se usa sudo solo para copiar los archivos.
+
+1. Autenticarse en GitHub
+
+   El repositorio es privado. Cada persona necesita acceso con su
+   propia cuenta. Si tienes instalado GitHub CLI, ejecuta:
+
+   gh auth login
+   gh auth setup-git
+
+   En el inicio de sesión, selecciona GitHub.com y el protocolo HTTPS.
+
+2. Descargar el repositorio y copiar la web
+
+   Ejecuta el bloque completo en la misma terminal:
+
+   tmp=$(mktemp -d) &&
+   git clone --depth 1 https://github.com/sayaed-esy/iaw-asix.git "$tmp/iaw-asix" &&
+   sudo cp -R "$tmp/iaw-asix/conexion_a_base_de_datos/." /opt/lampp/htdocs/web/
+
+   El /. al final de la ruta de origen copia el contenido de
+   conexion_a_base_de_datos directamente dentro de web.
+   Si en el destino hay archivos con el mismo nombre, se sobrescribirán.
