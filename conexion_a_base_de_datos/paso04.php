@@ -10,7 +10,7 @@ $errores = [];
 $mensaje = '';
 
 if(!empty($_SESSION['guardado'])){
-	$mensaje = 'Inscripción guardada correctamente.'
+	$mensaje = 'Inscripción guardada correctamente.';
 	unset($_SESSION['guardado']);
 }
 
