@@ -88,7 +88,7 @@ try{
 <nav aria-label="Pasos"><a href="paso01.php">01</a> · <a href="paso02.php">02</a> · <a href="paso03.php">03</a> · <a href="paso04.php">04</a> · <a href="paso05.php">05</a> · <a href="paso06.php">06</a> · <a href="paso07.php">07</a> · <a href="paso08.php">08</a> · <a href="index.html">Guía de pasos</a></nav>
 <section class="panel" style="margin:20px 0"><h2>Tu trabajo en este paso</h2><p>Guarda una inscripción y comprueba que aparece en el listado. Puedes filtrar por nombre, taller y turno.</p></section>
 <aside class="aviso">Práctica pública: utiliza datos ficticios.</aside>
-<section class="stats"><article><strong><!-- TODO: total Fotografía -->—</strong><span>Fotografía</span></article><article><strong><!-- TODO: total Robótica -->—</strong><span>Robótica</span></article><article><strong><!-- TODO: total Programación -->—</strong><span>Programación</span></article></section>
+<section class="stats"><article><strong>—</strong><span>Fotografía</span></article><article><strong>—</strong><span>Robótica</span></article><article><strong>—</strong><span>Programación</span></article></section>
 <div class="layout"><section class="panel"><span class="paso">GUARDAR DATOS</span><h2>Reserva tu plaza</h2>
 <div id="mensajes" aria-live="polite">
 <?php 	if ($mensaje): ?>
@@ -105,7 +105,7 @@ try{
 <?php endif; ?>	
 </div>
 <form method="post" action="paso04.php">
-<!-- PASO 8: añade aquí un input hidden con el token CSRF generado por PHP. -->
+
 <label for="nombre">Nombre y apellidos</label>
 <input id="nombre" name="nombre" maxlength="100" required placeholder="Alex Ejemplo">
 <label for="email">Correo electrónico</label>
