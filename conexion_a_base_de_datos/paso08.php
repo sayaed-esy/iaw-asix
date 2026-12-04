@@ -15,7 +15,7 @@ $turno = '';
 // El paso 07 añade un array para guardar el total de inscripciones de cada taller.
 $totales = [];
 
-$_SESSION['crsf'] ??= bin2hex(random_bytes(32));
+$_SESSION['csrf'] ??= bin2hex(random_bytes(32));
 if (!empty($_SESSION['guardado'])) {
     $mensaje = 'Inscripción guardada correctamente.';
     unset($_SESSION['guardado']);
@@ -42,6 +42,9 @@ try {
         if (!in_array($datos['taller'], $talleres, true)) $errores[] = 'Selecciona un taller válido.';         
         if (!in_array($datos['turno'], $turnos, true)) $errores[] = 'Selecciona un turno válido.';         
         $token = $_POST['csrf'] ?? null;
+	if (!is_string($token) || !hash_equals($_SESSION['csrf'], $token)){
+	   $errores[]='El formulario ha caducado. Vuelve a intentarlo.';
+	}
 	if (!$errores) {     
             $consulta = $conexion->prepare(                 
                 'INSERT INTO inscripciones (nombre, email, taller, turno)
@@ -77,11 +80,8 @@ try {
     $consulta = $conexion->prepare($sql);     
     $consulta->execute($parametros);     
     $filas = $consulta->fetchAll();     
-    // El paso 06 solo consultaba el listado filtrado. Esta segunda consulta cuenta toda la tabla.
-    // GROUP BY agrupa por taller y COUNT(*) cuenta las inscripciones de cada grupo.
     $totales = $conexion->query(
         'SELECT taller, COUNT(*) AS total FROM inscripciones GROUP BY taller'
-    // FETCH_KEY_PAIR usa el nombre del taller como clave y el total como valor.
     )->fetchAll(PDO::FETCH_KEY_PAIR);
 } catch (PDOException $e) {     
     error_log($e->getMessage());     
@@ -104,6 +104,7 @@ try {
 </ul></div><?php endif; ?></div>
 <!-- Los formularios de inscripción y búsqueda envían sus peticiones al paso 07. -->
 <form method="post" action="paso08.php">
+<input type="hidden" name="csrf" value="<?= h($_SESSION['csrf']) ?>">
 <label for="nombre">Nombre y apellidos</label>
 <input id="nombre" name="nombre" value="<?=   h($datos['nombre']) ?>" maxlength="100" required placeholder="Alex Ejemplo">
 <label for="email">Correo electrónico</label>
